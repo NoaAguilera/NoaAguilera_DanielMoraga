@@ -18,6 +18,7 @@ public abstract class Juego implements Arrendable {
     public static final List<String> GENEROS = List.of(
             "Acción", "Aventura", "Carreras", "Deportes", "Estrategia", "Lucha",
             "Plataformas", "RPG", "Shooter", "Simulación", "Terror");
+    // Clasificaciones basados en el estandar PEGI en Europa
     public static final List<String> CLASIFICACIONES = List.of("+3", "+7", "+12", "+16", "+18");
 
 

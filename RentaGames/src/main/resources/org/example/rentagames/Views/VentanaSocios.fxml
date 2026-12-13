@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
+  All rights reserved. Use is subject to license terms.
+
+  This file is available and licensed under the following license:
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  - Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+  - Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the distribution.
+  - Neither the name of Oracle Corporation nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+  <children>
+      <MenuBar>
+        <menus>
+          <Menu fx:id="mnuJuegos" mnemonicParsing="false" text="Juegos">
+            <items>
+              <MenuItem fx:id="miAbrirJuegos" mnemonicParsing="false" onAction="#abrirVentanaJuegos" text="Abrir juegos" />
+            </items>
+          </Menu>
+          <Menu fx:id="mnuArriendos" mnemonicParsing="false" text="Arriendos">
+            <items>
+              <MenuItem fx:id="miAbrirArriendos" mnemonicParsing="false" onAction="#abrirVentanaArriendos" text="Abrir arriendos" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+    <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="285.0" prefWidth="719.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="lblRut" layoutX="14.0" layoutY="38.0" text="RUT" />
+            <Label fx:id="lblNombre" layoutX="14.0" layoutY="96.0" text="Nombre completo" />
+            <Label fx:id="lblTelefono" layoutX="14.0" layoutY="151.0" text="Teléfono" />
+            <TableView fx:id="tblSocios" layoutX="300.0" layoutY="13.0" prefHeight="222.0" prefWidth="405.0">
+              <columns>
+                <TableColumn fx:id="colRut" prefWidth="130.0" text="RUT" />
+                <TableColumn fx:id="colNombre" minWidth="9.0" prefWidth="140.0" text="Nombre" />
+                  <TableColumn fx:id="colTelefono" prefWidth="134.0" text="Teléfono" />
+              </columns>
+            </TableView>
+            <TextField fx:id="txtRut" layoutX="124.0" layoutY="34.0" onAction="#ingresarRut" promptText="11111111-1" />
+            <TextField fx:id="txtNombre" layoutX="124.0" layoutY="92.0" onAction="#ingresarNombre" />
+            <TextField fx:id="txtTelefono" layoutX="124.0" layoutY="147.0" onAction="#ingresarTelefono" promptText="912345678" />
+            <Button fx:id="btnRegistrar" layoutX="300.0" layoutY="235.0" mnemonicParsing="false" onAction="#registrarSocio" text="Registrar" />
+            <Button fx:id="btnEliminar" layoutX="646.0" layoutY="235.0" mnemonicParsing="false" onAction="#eliminarSocio" text="Eliminar" />
+            <Label fx:id="lblError" layoutX="14.0" layoutY="262" textFill="RED" />
+         </children>
+    </AnchorPane>
+  </children>
+</VBox>

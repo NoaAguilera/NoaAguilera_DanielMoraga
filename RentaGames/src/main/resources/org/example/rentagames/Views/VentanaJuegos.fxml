@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
+  All rights reserved. Use is subject to license terms.
+
+  This file is available and licensed under the following license:
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  - Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+  - Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the distribution.
+  - Neither the name of Oracle Corporation nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+  <children>
+      <MenuBar prefHeight="22.0" prefWidth="802.0">
+        <menus>
+          <Menu fx:id="mnuSocios" mnemonicParsing="false" text="Socios">
+            <items>
+              <MenuItem fx:id="miAbrirSocios" mnemonicParsing="false" onAction="#abrirVentanaSocios" text="Abrir socios" />
+            </items>
+          </Menu>
+          <Menu fx:id="mnuArriendos" mnemonicParsing="false" text="Arriendos">
+            <items>
+              <MenuItem fx:id="miAbrirArriendos" mnemonicParsing="false" onAction="#abrirVentanaArriendos" text="Abrir arriendos" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+    <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="366.0" prefWidth="813.0" VBox.vgrow="ALWAYS">
+      <children>
+            <Label fx:id="lblCodigo" layoutX="21.0" layoutY="70.0" text="Código" />
+            <Label fx:id="lblTitulo" layoutX="20.0" layoutY="115.0" text="Titulo" />
+            <Label fx:id="lblPlataforma" layoutX="20.0" layoutY="156.0" text="Plataforma" />
+            <Label fx:id="lblEstado" layoutX="20.0" layoutY="200.0" text="Estado" />
+            <Label fx:id="lblTipo" layoutX="22.0" layoutY="26.0" text="Tipo" />
+            <ComboBox fx:id="cmbTipo" layoutX="162.0" layoutY="22.0" onAction="#seleccionarTipo" prefWidth="150.0" />
+            <ComboBox fx:id="cmbPlataforma" layoutX="162.0" layoutY="152.0" onAction="#seleccionarPlataforma" prefWidth="150.0" />
+            <ComboBox fx:id="cmbEstado" layoutX="162.0" layoutY="196.0" onAction="#seleccionarEstado" prefWidth="150.0" />
+            <TextField fx:id="txtCodigo" layoutX="162.0" layoutY="66.0" onAction="#ingresarCodigo" />
+            <CheckBox fx:id="chEdicionDeluxe" layoutX="19.0" layoutY="323.0" mnemonicParsing="false" onAction="#marcarEdicionDeluxe" text="Edición Deluxe" />
+            <Button fx:id="btnRegistrar" layoutX="351.0" layoutY="270.0" mnemonicParsing="false" onAction="#registrarJuego" text="Registrar" />
+            <Button fx:id="btnEliminar" layoutX="738.0" layoutY="270.0" mnemonicParsing="false" onAction="#eliminarJuego" text="Eliminar" />
+            <TableView fx:id="tblJuegos" layoutX="351.0" layoutY="36.0" prefHeight="232.0" prefWidth="446.0">
+              <columns>
+                <TableColumn fx:id="colCodigo" editable="false" prefWidth="95.0" text="Código" />
+                <TableColumn fx:id="colTitulo" editable="false" prefWidth="96.0" text="Título" />
+                  <TableColumn fx:id="colTipo" editable="false" prefWidth="85.0" text="Tipo" />
+                  <TableColumn fx:id="colPlataforma" editable="false" prefWidth="90.0" text="Plataforma" />
+                  <TableColumn fx:id="colEstado" editable="false" prefWidth="78.0" text="Estado" />
+              </columns>
+            </TableView>
+            <TextField fx:id="txtTitulo" layoutX="162.0" layoutY="111.0" onAction="#ingresarTitulo" />
+            <Label fx:id="lblClasificacion" layoutX="19.0" layoutY="242.0" text="Clasificación" />
+            <ComboBox fx:id="cmbClasificacion" layoutX="162.0" layoutY="238.0" onAction="#seleccionarClasificacion" prefWidth="150.0" />
+            <Label fx:id="lblAnio" layoutX="21.0" layoutY="287.0" text="Año de lanzamiento" />
+            <DatePicker fx:id="dpAnio" layoutX="162.0" layoutY="283.0" onAction="#seleccionarAnio" prefHeight="25.0" prefWidth="150.0" />
+            <Label fx:id="lblError" layoutX="19.0" layoutY="345" textFill="RED" />
+      </children>
+    </AnchorPane>
+  </children>
+</VBox>

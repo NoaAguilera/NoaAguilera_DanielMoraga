@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
+  All rights reserved. Use is subject to license terms.
+
+  This file is available and licensed under the following license:
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  - Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+  - Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the distribution.
+  - Neither the name of Oracle Corporation nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+  <children>
+    <MenuBar VBox.vgrow="NEVER">
+      <menus>
+        <Menu fx:id="mnuJuegos" mnemonicParsing="false" text="Juegos">
+            <items>
+              <MenuItem fx:id="miAbrirJuegos" mnemonicParsing="false" onAction="#abrirVentanaJuegos" text="Abrir juegos" />
+            </items>
+          </Menu>
+        <Menu fx:id="mnuSocios" mnemonicParsing="false" text="Socios">
+            <items>
+              <MenuItem fx:id="miAbrirSocios" mnemonicParsing="false" onAction="#abrirVentanaSocios" text="Abrir socios" />
+            </items>
+          </Menu>
+      </menus>
+    </MenuBar>
+    <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="336.0" prefWidth="1016.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="lblSocio" layoutX="14.0" layoutY="61.0" text="Socio" />
+            <Label fx:id="lblJuego" layoutX="14.0" layoutY="120.0" text="Juego (solo disponibles)" />
+            <Label fx:id="lblDias" layoutX="14.0" layoutY="174.0" text="Días (1 a 7)" />
+            <Label fx:id="lblFechaInicio" layoutX="14.0" layoutY="228.0" text="Fecha de inicio" />
+            <ComboBox fx:id="cmbSocio" layoutX="162.0" layoutY="57.0" onAction="#seleccionarSocio" prefHeight="25.0" prefWidth="150.0" />
+            <ComboBox fx:id="cmbJuego" layoutX="162.0" layoutY="116.0" onAction="#seleccionarJuego" prefWidth="150.0" />
+            <TextField fx:id="txtDias" layoutX="163.0" layoutY="170.0" onAction="#ingresarDias" />
+            <DatePicker fx:id="dpFechaInicio" layoutX="163.0" layoutY="224.0" onAction="#seleccionarFechaInicio" prefHeight="25.0" prefWidth="150.0" />
+            <TableView fx:id="tblArriendos" layoutX="346.0" layoutY="57.0" prefHeight="200.0" prefWidth="651.0">
+              <columns>
+                <TableColumn fx:id="colSocio" prefWidth="95.20001220703125" text="Socio" />
+                <TableColumn fx:id="colJuego" prefWidth="90.99996948242188" text="Juego" />
+                  <TableColumn fx:id="colDias" prefWidth="79.20001220703125" text="Días" />
+                  <TableColumn fx:id="colPrevista" prefWidth="127.99993896484375" text="Prevista" />
+                  <TableColumn fx:id="colReal" prefWidth="104.5999755859375" text="Real" />
+                  <TableColumn fx:id="colCosto" prefWidth="78.0" text="Costo" />
+                  <TableColumn fx:id="colMulta" prefWidth="70.39996337890625" text="Multa" />
+              </columns>
+            </TableView>
+            <Button fx:id="btnArrendar" layoutX="346.0" layoutY="257.0" mnemonicParsing="false" onAction="#arrendarJuego" text="Arrendar" />
+            <Button fx:id="btnDevolucion" layoutX="861.0" layoutY="257.0" mnemonicParsing="false" onAction="#registrarDevolucion" text="Registrar devolución" />
+            <Label fx:id="lblError" layoutX="14.0" layoutY="302" textFill="RED" />
+         </children>
+    </AnchorPane>
+  </children>
+</VBox>

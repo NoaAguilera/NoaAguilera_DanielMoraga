@@ -7,10 +7,10 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConexion {
-    //private static final String URL = "jdbc:mysql://localhost:3306/rentagames";
-    private static final String URL = "jdbc:mysql://127.0.0.1:3306/rentagames";
+    private static final String URL = "jdbc:mysql://localhost:3306/rentagames";
+    //private static final String URL = "jdbc:mysql://127.0.0.1:3306/rentagames";
     private static final String USER = "root";
-    private static final String PASS = "root";
+    private static final String PASS = "system";
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL,USER,PASS);

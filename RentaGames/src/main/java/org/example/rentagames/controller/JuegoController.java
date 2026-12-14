@@ -253,13 +253,13 @@ public class JuegoController {
 
 
     private void cargarJuegos() {
-        String mensaje;
-        if (juegos.isEmpty()) {
-            mensaje = "No hay juegos registrados.";
-        } else {
-            mensaje = juegos.size() + " juego(s) cargado(s).";
+        if (recargarTabla()) {
+            if (juegos.isEmpty()) {
+                mostrarMensaje("No hay juegos registrados.");
+            } else {
+                mostrarMensaje(juegos.size() + " juego(s) cargado(s).");
+            }
         }
-        mostrarMensaje(mensaje);
     }
 
     private boolean recargarTabla() {

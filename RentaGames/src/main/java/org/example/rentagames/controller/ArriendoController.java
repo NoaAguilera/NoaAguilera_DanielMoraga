@@ -233,6 +233,8 @@ public class ArriendoController {
             stage.setTitle(titulo);
             stage.setScene(new Scene(loader.load()));
             stage.show();
+            Stage ventanaActual = (Stage) lblError.getScene().getWindow();
+            ventanaActual.close();
         } catch (IOException e) {
             mostrarMensaje("No se pudo abrir la ventana de " + titulo + ".");
         }

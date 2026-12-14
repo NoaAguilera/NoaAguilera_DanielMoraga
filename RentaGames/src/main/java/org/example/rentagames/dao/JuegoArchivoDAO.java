@@ -171,7 +171,7 @@ public class JuegoArchivoDAO implements JuegoDAO {
             ps.setInt(1, id);
             ps.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new ValidacionException("No se pudo eliminar.");
         }
     }
 

@@ -43,7 +43,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.rentagames.controller.SocioController">
   <children>
       <MenuBar>
         <menus>
@@ -71,12 +71,14 @@
                   <TableColumn fx:id="colTelefono" prefWidth="134.0" text="Teléfono" />
               </columns>
             </TableView>
-            <TextField fx:id="txtRut" layoutX="124.0" layoutY="34.0" onAction="#ingresarRut" promptText="11111111-1" />
-            <TextField fx:id="txtNombre" layoutX="124.0" layoutY="92.0" onAction="#ingresarNombre" />
-            <TextField fx:id="txtTelefono" layoutX="124.0" layoutY="147.0" onAction="#ingresarTelefono" promptText="912345678" />
+            <TextField fx:id="txtRut" layoutX="124.0" layoutY="34.0" promptText="11.111.111-1" />
+            <TextField fx:id="txtNombre" layoutX="124.0" layoutY="92.0" />
+            <TextField fx:id="txtTelefono" layoutX="124.0" layoutY="147.0" promptText="56912341234" />
             <Button fx:id="btnRegistrar" layoutX="300.0" layoutY="235.0" mnemonicParsing="false" onAction="#registrarSocio" text="Registrar" />
             <Button fx:id="btnEliminar" layoutX="646.0" layoutY="235.0" mnemonicParsing="false" onAction="#eliminarSocio" text="Eliminar" />
             <Label fx:id="lblError" layoutX="14.0" layoutY="262" textFill="RED" />
+            <Button fx:id="btnCancelar" layoutX="533.0" layoutY="235.0" mnemonicParsing="false" onAction="#cancelarEdicion" text="Cancelar" />
+            <Button fx:id="btnEditar" layoutX="417.0" layoutY="235.0" mnemonicParsing="false" onAction="#editarSocio" text="Editar" />
          </children>
     </AnchorPane>
   </children>

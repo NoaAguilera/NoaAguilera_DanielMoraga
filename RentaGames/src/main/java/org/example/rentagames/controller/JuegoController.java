@@ -9,7 +9,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -25,7 +24,6 @@ import org.example.rentagames.model.Estreno;
 import org.example.rentagames.model.Juego;
 
 import java.io.IOException;
-import java.time.LocalDate;
 
 public class JuegoController {
 
@@ -289,7 +287,7 @@ public class JuegoController {
         String codigo = txtCodigo.getText().trim().toUpperCase();
         validarCodigo(codigo, id);
 
-        if (txtAnio.getText() == null) {
+        if (txtAnio.getText().trim().isEmpty()) {
             throw new ValidacionException("Debe seleccionar el año de lanzamiento.");
         }
         int anio = Integer.parseInt(txtAnio.getText());

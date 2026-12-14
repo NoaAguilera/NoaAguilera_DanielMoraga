@@ -3,14 +3,6 @@ package org.example.rentagames.model;
 import org.example.rentagames.dao.ValidacionException;
 
 public class Socio {
-
-    // RUT con puntos y guion, por ejemplo 11.111.111-1 (12 caracteres)
-    private static final int LARGO_RUT = 12;
-    private static final int LARGO_MINIMO_NOMBRE = 3;
-    private static final int LARGO_MAXIMO_NOMBRE = 60;
-
-
-
     private int id;
     private String rut;
     private String nombreCompleto;

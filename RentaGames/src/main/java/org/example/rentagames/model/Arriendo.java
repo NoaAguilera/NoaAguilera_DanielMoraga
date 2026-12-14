@@ -1,6 +1,8 @@
 package org.example.rentagames.model;
 
-import org.example.rentagames.exception.ValidacionException;
+
+
+import org.example.rentagames.dao.ValidacionException;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -14,7 +16,6 @@ import java.time.temporal.ChronoUnit;
 public class Arriendo {
 
     private static final double PORCENTAJE_MULTA = 0.50;
-    // STRICT para que fechas como 31-02-2026 no se acepten
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
     private static final int MIN_DIAS = 1;
     private static final int MAX_DIAS = 30;

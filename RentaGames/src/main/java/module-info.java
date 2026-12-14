@@ -9,4 +9,7 @@ module org.example.rentagames {
 
     opens org.example.rentagames to javafx.fxml;
     exports org.example.rentagames;
+
+    // Modulos para evitar errores al abrir el programa
+    opens org.example.rentagames.controller to javafx.fxml;   // nueva
 }

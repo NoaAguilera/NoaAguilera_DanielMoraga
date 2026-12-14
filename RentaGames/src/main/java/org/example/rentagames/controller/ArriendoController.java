@@ -37,6 +37,11 @@ public class ArriendoController {
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd-MM-uuuu");
     private static final String TEXTO_PENDIENTE = "Pendiente";
 
+    private static final String TEXTO_ARRENDAR = "Arrendar";
+    private static final String TEXTO_GUARDAR = "Guardar cambios";
+
+    private Arriendo arriendoEnEdicion;
+
     @FXML
     private ComboBox<Socio> cmbSocio;
     @FXML
@@ -52,6 +57,11 @@ public class ArriendoController {
     private Button btnArrendar;
     @FXML
     private Button btnDevolucion;
+
+    @FXML
+    private Button btnCancelar;
+
+
 
     @FXML
     private TableView<Arriendo> tblArriendos;
@@ -140,6 +150,10 @@ public class ArriendoController {
 
     @FXML
     private void arrendarJuego() {
+        if (arriendoEnEdicion != null) {
+            guardarEdicion();
+            return;
+        }
         try {
             Arriendo arriendo = crearArriendoDesdeFormulario();
             dao.insertarArriendo(arriendo);
@@ -188,6 +202,90 @@ public class ArriendoController {
             recargarTabla();
             mostrarMensaje(e.getMessage());
         }
+    }
+
+    @FXML
+    private void editarArriendo() {
+        Arriendo seleccionado = tblArriendos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarMensaje("Debe seleccionar un arriendo de la tabla para editarlo.");
+            return;
+        }
+
+        arriendoEnEdicion = seleccionado;
+
+        // Busca el socio y el juego en las listas de los combos (por id) para poder seleccionarlos
+        Socio socioActual = null;
+        for (Socio s : socios) {
+            if (s.getId() == seleccionado.getSocio().getId()) {
+                socioActual = s;
+            }
+        }
+
+        // Si el juego sigue arrendado no está en la lista de disponibles, así que se agrega
+        Juego juegoActual = null;
+        for (Juego j : juegosDisponibles) {
+            if (j.getId() == seleccionado.getJuego().getId()) {
+                juegoActual = j;
+            }
+        }
+        if (juegoActual == null) {
+            juegoActual = seleccionado.getJuego();
+            juegosDisponibles.add(juegoActual);
+        }
+
+        cmbSocio.setValue(socioActual);
+        cmbJuego.setValue(juegoActual);
+        txtDias.setText(String.valueOf(seleccionado.getDias()));
+        dpFechaInicio.setValue(LocalDate.parse(seleccionado.getFechaInicio(), FORMATO));
+
+        btnArrendar.setText(TEXTO_GUARDAR);
+        btnCancelar.setDisable(false);
+        mostrarMensaje("Editando el arriendo de " + seleccionado.getJuego().getCodigo() + ".");
+    }
+
+    private void guardarEdicion() {
+        try {
+            Juego juegoAnterior = arriendoEnEdicion.getJuego();
+            Juego juegoNuevo = cmbJuego.getValue();
+            boolean cambioJuego = juegoNuevo != null && juegoNuevo.getId() != juegoAnterior.getId();
+            boolean pendiente = arriendoEnEdicion.getFechaDevolucionReal() == null;
+
+            if (cambioJuego && !Juego.ESTADO_DISPONIBLE.equals(juegoNuevo.getEstado())) {
+                throw new ValidacionException("El juego seleccionado no está disponible.");
+            }
+
+            Arriendo editado = new Arriendo(arriendoEnEdicion.getId(),
+                    cmbSocio.getValue(),
+                    juegoNuevo,
+                    leerDias(),
+                    formatearFecha(dpFechaInicio.getValue()),
+                    arriendoEnEdicion.getFechaDevolucionReal());
+
+            dao.actualizarArriendo(editado);
+
+
+            if (cambioJuego && pendiente) {
+                juegoAnterior.setEstado(Juego.ESTADO_DISPONIBLE);
+                juegoDao.actualizarJuego(juegoAnterior);
+                juegoNuevo.cambiarEstadoArrendado();
+                juegoDao.actualizarJuego(juegoNuevo);
+            }
+
+            limpiarFormulario();
+            if (recargarOpciones() && recargarTabla()) {
+                mostrarMensaje("Arriendo de " + editado.getJuego().getCodigo() + " actualizado correctamente.");
+            }
+        } catch (ValidacionException e) {
+            mostrarMensaje(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void cancelarEdicion() {
+        limpiarFormulario();
+        recargarOpciones();
+        mostrarMensaje("Edición cancelada.");
     }
 
     @FXML
